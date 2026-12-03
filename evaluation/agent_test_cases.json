@@ -1,0 +1,77 @@
+
+{
+  "project": "AgentX",
+  "evaluation_type": "autonomous_agent",
+  "test_cases": [
+    {
+      "id": "AGENT-01",
+      "description": "Basic calculator tool selection",
+      "prompt": "Use the calculator tool to calculate 45 multiplied by 12.",
+      "required_tools": ["calculator"],
+      "expected_answer": "540"
+    },
+    {
+      "id": "AGENT-02",
+      "description": "Web search tool selection",
+      "prompt": "Search the web for the official Python documentation and summarize what you find.",
+      "required_tools": ["web_search"],
+      "expected_answer": "Python"
+    },
+    {
+      "id": "AGENT-03",
+      "description": "Python executor selection",
+      "prompt": "Use the Python code execution tool to calculate the sum of numbers from 1 to 10.",
+      "required_tools": ["code_executor"],
+      "expected_answer": "55"
+    },
+    {
+      "id": "AGENT-04",
+      "description": "Sequential multi-tool execution",
+      "prompt": "First calculate 125 multiplied by 8 using the calculator. Then use Python execution to calculate the square of that result.",
+      "required_tools": ["calculator", "code_executor"],
+      "expected_answer": "1000000"
+    },
+    {
+      "id": "AGENT-05",
+      "description": "Multi-step calculation and explanation",
+      "prompt": "Calculate 250 divided by 5 using the calculator, then use Python to multiply the result by 4. Explain both steps.",
+      "required_tools": ["calculator", "code_executor"],
+      "expected_answer": "200"
+    },
+    {
+      "id": "AGENT-06",
+      "description": "Intermediate result dependency",
+      "prompt": "Use the calculator to calculate 75 plus 25. Use Python to multiply the returned result by 3.",
+      "required_tools": ["calculator", "code_executor"],
+      "expected_answer": "300"
+    },
+    {
+      "id": "AGENT-07",
+      "description": "Numerical answer accuracy",
+      "prompt": "Use the calculator to calculate (18 * 7) + 14.",
+      "required_tools": ["calculator"],
+      "expected_answer": "140"
+    },
+    {
+      "id": "AGENT-08",
+      "description": "Search result incorporation",
+      "prompt": "Search for the official Python website and tell me its domain.",
+      "required_tools": ["web_search"],
+      "expected_answer": "python.org"
+    },
+    {
+      "id": "AGENT-09",
+      "description": "Final response quality",
+      "prompt": "Use the calculator to calculate 144 divided by 12 and explain the result in one sentence.",
+      "required_tools": ["calculator"],
+      "expected_answer": "12"
+    },
+    {
+      "id": "AGENT-10",
+      "description": "Provider error handling",
+      "prompt": "Provider error handling is evaluated separately using a simulated API exception.",
+      "required_tools": [],
+      "expected_answer": "SERVICE_UNAVAILABLE"
+    }
+  ]
+}

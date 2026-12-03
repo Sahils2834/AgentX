@@ -1,5 +1,5 @@
 
-from agent import run_agent
+from backend.agent import run_agent
 
 
 def main():

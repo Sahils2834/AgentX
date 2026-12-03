@@ -1,0 +1,93 @@
+
+{
+  "project": "AgentX",
+  "evaluation_version": "1.0",
+  "test_cases": [
+    {
+      "id": "CALC-01",
+      "category": "calculator",
+      "description": "Basic multiplication",
+      "input": "125 * 8",
+      "expected": "1000"
+    },
+    {
+      "id": "CALC-02",
+      "category": "calculator",
+      "description": "Operator precedence",
+      "input": "10 + 5 * 2",
+      "expected": "20"
+    },
+    {
+      "id": "CALC-03",
+      "category": "calculator",
+      "description": "Parentheses",
+      "input": "(10 + 5) * 2",
+      "expected": "30"
+    },
+    {
+      "id": "CALC-04",
+      "category": "calculator",
+      "description": "Division by zero handling",
+      "input": "10 / 0",
+      "expected": "ValueError"
+    },
+    {
+      "id": "CODE-01",
+      "category": "code_executor",
+      "description": "Execute a square calculation",
+      "input": "result = 1000 ** 2\nprint(result)",
+      "expected": "1000000"
+    },
+    {
+      "id": "CODE-02",
+      "category": "code_executor",
+      "description": "Execute a list sum",
+      "input": "numbers = [10, 20, 30]\nprint(sum(numbers))",
+      "expected": "60"
+    },
+    {
+      "id": "CODE-03",
+      "category": "code_executor",
+      "description": "Execute a variable calculation",
+      "input": "a = 15\nb = 25\nprint(a + b)",
+      "expected": "40"
+    },
+    {
+      "id": "WEB-01",
+      "category": "web_search",
+      "description": "Search for Python documentation",
+      "input": "Python programming language official documentation",
+      "expected_keyword": "Python",
+      "environment_dependent": true
+    },
+    {
+      "id": "WEB-02",
+      "category": "web_search",
+      "description": "Search for artificial intelligence",
+      "input": "Artificial intelligence overview",
+      "expected_keyword": "Artificial",
+      "environment_dependent": true
+    },
+    {
+      "id": "FLOW-01",
+      "category": "multi_tool_workflow",
+      "description": "Use calculator followed by Python executor",
+      "input": {
+        "calculation": "125 * 8",
+        "python_template": "result = {result} ** 2\nprint(result)"
+      },
+      "expected": "1000000",
+      "tools_required": ["calculator", "code_executor"]
+    },
+    {
+      "id": "TRACE-01",
+      "category": "tracing",
+      "description": "Record an evaluation event in the trace log",
+      "input": {
+        "event": "evaluation_test",
+        "run_id": "EVAL-TRACE-001"
+      },
+      "expected_event": "evaluation_test"
+    }
+  ]
+}

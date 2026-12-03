@@ -1,0 +1,103 @@
+{
+    "project": "AgentX",
+    "generated_at": "2026-12-03T15:40:03.856995+00:00",
+    "evaluation_type": "Tool-level and deterministic integration tests",
+    "summary": {
+        "total": 11,
+        "passed": 11,
+        "failed": 0,
+        "blocked": 0,
+        "executed": 11,
+        "pass_rate": 100.0
+    },
+    "results": [
+        {
+            "test_id": "CALC-01",
+            "category": "calculator",
+            "description": "Basic multiplication",
+            "status": "PASS",
+            "actual": "1000",
+            "expected": "1000"
+        },
+        {
+            "test_id": "CALC-02",
+            "category": "calculator",
+            "description": "Operator precedence",
+            "status": "PASS",
+            "actual": "20",
+            "expected": "20"
+        },
+        {
+            "test_id": "CALC-03",
+            "category": "calculator",
+            "description": "Parentheses",
+            "status": "PASS",
+            "actual": "30",
+            "expected": "30"
+        },
+        {
+            "test_id": "CALC-04",
+            "category": "calculator",
+            "description": "Division by zero handling",
+            "status": "PASS",
+            "actual": "ValueError: Cannot divide by zero.",
+            "expected": "ValueError"
+        },
+        {
+            "test_id": "CODE-01",
+            "category": "code_executor",
+            "description": "Execute a square calculation",
+            "status": "PASS",
+            "actual": "Execution successful.\n1000000\n",
+            "expected": "1000000"
+        },
+        {
+            "test_id": "CODE-02",
+            "category": "code_executor",
+            "description": "Execute a list sum",
+            "status": "PASS",
+            "actual": "Execution successful.\n60\n",
+            "expected": "60"
+        },
+        {
+            "test_id": "CODE-03",
+            "category": "code_executor",
+            "description": "Execute a variable calculation",
+            "status": "PASS",
+            "actual": "Execution successful.\n40\n",
+            "expected": "40"
+        },
+        {
+            "test_id": "WEB-01",
+            "category": "web_search",
+            "description": "Search for Python documentation",
+            "status": "PASS",
+            "actual": "\nResult 1\nTitle: Our Documentation | Python.org\nURL: https://www.python.org/doc/\nDescription: Browse the docs online or download a copy of your own. Python's documentation, tutorials, and guides are constantly evolving. Get started here, or scroll down for documentation broken out by type and subject. See also Documentation Releases by Version.\n\n\nResult 2\nTitle: Python 3.15.2 documentation\nURL: https://docs.python.org/\nDescription: 1 day ago \u00b7 This is the official documentation for Python 3.15.2. What's new in Python 3.15? Frequently asked questions (with answers!) \u00a9 Copyright 2001 Python Software Foundation. This page is licensed under the Python Software Foundation License Version 2.\n\n\nResult 3\nTitle: The Python Tutorial \u2014 Python 3.15.2 documentation\nURL: https://docs.python.org/3/tutorial/index.html\nDescription: 15 hours ago \u00b7 Python is an easy to learn, powerful programming language. It has efficient high-level data structures and a simple but effective approach to object-oriented programming.\n\n\nResult 4\nTitle: Python documentation by version | Python.org\nURL: https://www.python.org/doc/versions/\nDescription: Mar 14, 2010 \u00b7 Use the list below to select a version to view. For unreleased (in development) documentation, see In development versions. The latest, and unreleased, documentation for versions of Python still under development:\n\n\nResult 5\nTitle: Documentation - Python Developer's Guide\nURL: https://devguide.python.org/documentation/\nDescription: Jun 15, 2025 \u00b7 Getti",
+            "expected": "Python"
+        },
+        {
+            "test_id": "WEB-02",
+            "category": "web_search",
+            "description": "Search for artificial intelligence",
+            "status": "PASS",
+            "actual": "\nResult 1\nTitle: Artificial intelligence - Wikipedia\nURL: https://en.wikipedia.org/wiki/Artificial_intelligence\nDescription: Artificial intelligence (AI) is the capability of computational systems to perform tasks typically associated with human intelligence, such as learning, reasoning, problem-solving, perception, and decision-making.\n\n\nResult 2\nTitle: Artificial Intelligence Marketing and Predicting Consumer Choice: An Overview of Tools and Techniques (book)\nURL: https://grokipedia.com/page/artificial_intelligence_marketing_and_predicting_consumer_choice_an_overview_of_tools_and_tec_(book)\nDescription: Artificial Intelligence Marketing and Predicting Consumer Choice: An Overview of Tools and Techniques is a 2017 book by Dr. Steven Struhl that examines predictive analytic techniques in the context of artificial intelligence applied to marketing, wi\u2026\n\n\nResult 3\nTitle: Artificial Intelligence - Overview - Online Tutorials Library\nURL: https://www.tutorialspoint.com/artificial_intelligence/artificial_intelligence_overview.htm\nDescription: AI is a field that combines various scientific and technological disciplines, which include Computer Science, Biology, Psychology, Linguistics, Mathematics, and Engineering. The main objective of AI is to develop computer programs that can perform tasks with reasoning, learning, and solving problems similar to human intelligence.\n\n\nResult 4\nTitle: What is artificial intelligence (AI)? - IBM\nURL: https://www.ibm.com/think/topics/artificial-int",
+            "expected": "Artificial"
+        },
+        {
+            "test_id": "FLOW-01",
+            "category": "multi_tool_workflow",
+            "description": "Use calculator followed by Python executor",
+            "status": "PASS",
+            "actual": "Calculator result: 1000\nPython execution result:\nExecution successful.\n1000000\n",
+            "expected": "1000000"
+        },
+        {
+            "test_id": "TRACE-01",
+            "category": "tracing",
+            "description": "Record an evaluation event in the trace log",
+            "status": "PASS",
+            "actual": "Trace event recorded: True",
+            "expected": "evaluation_test"
+        }
+    ]
+}

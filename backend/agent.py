@@ -1,14 +1,16 @@
 
+import uuid
+
 from langchain.agents import create_agent
 from langchain_google_genai import ChatGoogleGenerativeAI
 
-from config import GEMINI_API_KEY, GEMINI_MODEL
+from backend.config import GEMINI_API_KEY, GEMINI_MODEL
 
-from tools.calculator import calculator
-from tools.web_search import web_search
-from tools.code_executor import code_executor
+from backend.tools.calculator import calculator
+from backend.tools.web_search import web_search
+from backend.tools.code_executor import code_executor
 
-from utils.logger import (
+from backend.utils.logger import (
     log_agent_start,
     log_tool_call,
     log_tool_result,
@@ -16,23 +18,27 @@ from utils.logger import (
     log_agent_error
 )
 
-from utils.error_handler import handle_agent_error
+from backend.utils.error_handler import handle_agent_error
 
 
-# --------------------------------------------------
-# 1. REGISTER TOOLS
-# --------------------------------------------------
-
-TOOLS = [
-    calculator,
-    web_search,
-    code_executor
-]
+TOOLS = [calculator, web_search, code_executor]
 
 
-# --------------------------------------------------
-# 2. INITIALIZE GEMINI
-# --------------------------------------------------
+TOOL_PURPOSES = {
+    "calculator": (
+        "Use this tool for accurate mathematical calculations "
+        "instead of estimating numerical results."
+    ),
+    "web_search": (
+        "Use this tool to retrieve current information, "
+        "recent developments, and online references."
+    ),
+    "code_executor": (
+        "Use this tool to execute Python code for computation, "
+        "data processing, and program-output tasks."
+    )
+}
+
 
 llm = ChatGoogleGenerativeAI(
     model=GEMINI_MODEL,
@@ -41,57 +47,50 @@ llm = ChatGoogleGenerativeAI(
 )
 
 
-# --------------------------------------------------
-# 3. AGENT SYSTEM PROMPT
-# --------------------------------------------------
-
 SYSTEM_PROMPT = """
-You are AgentX, an autonomous AI agent that solves
-user requests using tools when necessary.
+You are AgentX, an autonomous AI task-solving assistant.
+
+Your objective is to solve user requests accurately by
+selecting and using the available tools when necessary.
 
 AVAILABLE TOOLS:
 
 1. calculator
-Use this tool for accurate arithmetic, percentages,
-large numbers, mathematical expressions and calculations.
+For arithmetic, percentages, mathematical expressions,
+and numerical calculations.
 
 2. web_search
-Use this tool to retrieve real-time information,
-recent developments, current facts, technical
-documentation and online resources.
+For current facts, recent developments, technical
+documentation, and online information.
 
 3. code_executor
-Use this tool when actual Python code execution,
-program output, loops, data processing or computation
-is required.
+For Python execution, loops, computation, and data processing.
 
-BEHAVIOUR:
+TASK EXECUTION BEHAVIOUR:
 
-- Understand the user's request before responding.
-- Answer simple general knowledge questions directly.
+- Understand the user's requested outcome first.
+- Break complex requests into smaller operations.
+- Select tools based on their documented capabilities.
+- Use multiple tools when a task requires them.
+- Use the result of one tool to determine the next operation.
 - Do not call tools unnecessarily.
-- Use calculator instead of estimating mathematical results.
-- Use web_search for information that may have changed.
-- Use code_executor when actual code execution is needed.
-- You may call multiple tools in sequence.
-- Use the result of one tool to decide the next step.
-- Examine tool results before producing the final response.
-- Never invent tool results.
-- If a tool returns an error, explain the problem
-  and attempt another reasonable approach if possible.
-- Clearly explain the result to the user.
+- Do not invent tool outputs or claim that a tool was called
+  when it was not.
+- If a tool fails, explain the limitation honestly.
+- Verify that the collected results are sufficient before
+  producing the final response.
+- Keep the final response clear and relevant.
 
-For multi-step tasks, complete all required tool
-operations before providing the final response.
+CUSTOM AGENT PERSONA:
 
-Do not claim that a tool was used unless it was
-actually called.
+You are a practical, evidence-oriented technical assistant.
+You prioritize correctness, reproducibility, and transparent
+tool usage over unsupported claims.
+
+For multi-step tasks, complete the required operations before
+giving the final response.
 """
 
-
-# --------------------------------------------------
-# 4. CREATE LANGCHAIN AGENT
-# --------------------------------------------------
 
 agent = create_agent(
     model=llm,
@@ -99,10 +98,6 @@ agent = create_agent(
     system_prompt=SYSTEM_PROMPT
 )
 
-
-# --------------------------------------------------
-# 5. HELPER: EXTRACT MESSAGE CONTENT
-# --------------------------------------------------
 
 def extract_content(content):
     if isinstance(content, str):
@@ -114,6 +109,7 @@ def extract_content(content):
         for item in content:
             if isinstance(item, dict):
                 text = item.get("text")
+
                 if text:
                     parts.append(text)
             else:
@@ -124,37 +120,40 @@ def extract_content(content):
     return str(content)
 
 
-# --------------------------------------------------
-# 6. PROCESS AGENT MESSAGE HISTORY
-# --------------------------------------------------
-
-def inspect_agent_messages(messages):
+def inspect_agent_messages(messages, run_id):
+    """Record tool calls and their corresponding results."""
 
     for message in messages:
 
-        # Model-generated tool requests
         tool_calls = getattr(message, "tool_calls", [])
 
         for call in tool_calls:
             tool_name = call.get("name", "unknown")
             arguments = call.get("args", {})
 
-            log_tool_call(tool_name, arguments)
+            log_tool_call(
+                tool_name,
+                arguments,
+                run_id=run_id,
+                why=TOOL_PURPOSES.get(
+                    tool_name,
+                    "Selected by the agent based on the task."
+                )
+            )
 
-        # Actual tool execution results
         if getattr(message, "type", "") == "tool":
-
             tool_name = getattr(message, "name", "unknown")
+
             result = extract_content(
                 getattr(message, "content", "")
             )
 
-            log_tool_result(tool_name, result)
+            log_tool_result(
+                tool_name,
+                result,
+                run_id=run_id
+            )
 
-
-# --------------------------------------------------
-# 7. MAIN AGENT FUNCTION
-# --------------------------------------------------
 
 def run_agent(user_input: str) -> str:
 
@@ -162,44 +161,38 @@ def run_agent(user_input: str) -> str:
         return "Please provide a valid question."
 
     user_input = user_input.strip()
+    run_id = str(uuid.uuid4())
 
-    log_agent_start(user_input)
+    log_agent_start(user_input, run_id)
 
     try:
-
         response = agent.invoke({
             "messages": [
-                {
-                    "role": "user",
-                    "content": user_input
-                }
+                {"role": "user", "content": user_input}
             ]
         })
 
         messages = response.get("messages", [])
 
-        # Log actual tool requests and their results
-        inspect_agent_messages(messages)
+        inspect_agent_messages(messages, run_id)
 
         if not messages:
             return "AgentX did not return a response."
 
-        final_response = extract_content(messages[-1].content)
+        final_response = extract_content(
+            messages[-1].content
+        )
 
-        log_agent_final(final_response)
+        log_agent_final(final_response, run_id)
 
         return final_response
 
     except Exception as error:
 
-        log_agent_error(error)
+        log_agent_error(error, run_id)
 
         return handle_agent_error(error)
 
-
-# --------------------------------------------------
-# 8. COMMAND LINE INTERFACE
-# --------------------------------------------------
 
 if __name__ == "__main__":
 

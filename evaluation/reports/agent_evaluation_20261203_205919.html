@@ -1,0 +1,89 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+    <meta charset="UTF-8">
+    <title>AgentX Agent Evaluation</title>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 35px;
+        color: #222;
+    }
+    .summary {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin: 25px 0;
+    }
+    .metric {
+        border: 1px solid #ddd;
+        padding: 15px;
+        border-radius: 8px;
+        min-width: 110px;
+    }
+    .metric strong {
+        display: block;
+        font-size: 25px;
+        margin-top: 8px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    th, td {
+        padding: 10px;
+        border: 1px solid #ddd;
+        text-align: left;
+        vertical-align: top;
+    }
+    th { background: #f2f2f2; }
+    .pass { color: green; font-weight: bold; }
+    .fail { color: red; font-weight: bold; }
+    .blocked { color: #a66b00; font-weight: bold; }
+    pre { white-space: pre-wrap; }
+    </style>
+    </head>
+    <body>
+    <h1>AgentX Agent-Level Evaluation</h1>
+    <p>Generated: 2026-12-03T15:29:19.596200+00:00</p>
+
+    <div class="summary">
+        <div class="metric">Total<strong>10</strong></div>
+        <div class="metric">Passed<strong>1</strong></div>
+        <div class="metric">Failed<strong>0</strong></div>
+        <div class="metric">Blocked<strong>9</strong></div>
+        <div class="metric">Executed<strong>1</strong></div>
+        <div class="metric">Pass rate<strong>100.0%</strong></div>
+    </div>
+
+    <p>
+    Pass rate = passed / (passed + failed).
+    Blocked tests are excluded from the denominator.
+    </p>
+
+    <p>
+    Provider circuit breaker: once a Gemini quota or availability error
+    is detected, remaining live agent tests are blocked without further
+    API requests. Locally executed tests may still run.
+    </p>
+
+    <table>
+    <thead>
+    <tr>
+    <th>ID</th>
+    <th>Description</th>
+    <th>Status</th>
+    <th>Required tools</th>
+    <th>Actual tools</th>
+    <th>Response</th>
+    <th>Evaluation reason</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr><td>AGENT-01</td><td>Basic calculator tool selection</td><td class='blocked'>BLOCKED</td><td>calculator</td><td></td><td><pre>AgentX Error (QUOTA_EXCEEDED): The Gemini API quota has been exhausted. Please check your API quota or try again later.</pre></td><td>Gemini provider quota or availability error. Further live tests have been stopped.</td></tr><tr><td>AGENT-02</td><td>Web search tool selection</td><td class='blocked'>BLOCKED</td><td>web_search</td><td></td><td><pre>Skipped because the Gemini provider circuit breaker is active.</pre></td><td>No API request made because a previous test encountered a provider quota or availability error.</td></tr><tr><td>AGENT-03</td><td>Python executor selection</td><td class='blocked'>BLOCKED</td><td>code_executor</td><td></td><td><pre>Skipped because the Gemini provider circuit breaker is active.</pre></td><td>No API request made because a previous test encountered a provider quota or availability error.</td></tr><tr><td>AGENT-04</td><td>Sequential multi-tool execution</td><td class='blocked'>BLOCKED</td><td>calculator, code_executor</td><td></td><td><pre>Skipped because the Gemini provider circuit breaker is active.</pre></td><td>No API request made because a previous test encountered a provider quota or availability error.</td></tr><tr><td>AGENT-05</td><td>Multi-step calculation and explanation</td><td class='blocked'>BLOCKED</td><td>calculator, code_executor</td><td></td><td><pre>Skipped because the Gemini provider circuit breaker is active.</pre></td><td>No API request made because a previous test encountered a provider quota or availability error.</td></tr><tr><td>AGENT-06</td><td>Intermediate result dependency</td><td class='blocked'>BLOCKED</td><td>calculator, code_executor</td><td></td><td><pre>Skipped because the Gemini provider circuit breaker is active.</pre></td><td>No API request made because a previous test encountered a provider quota or availability error.</td></tr><tr><td>AGENT-07</td><td>Numerical answer accuracy</td><td class='blocked'>BLOCKED</td><td>calculator</td><td></td><td><pre>Skipped because the Gemini provider circuit breaker is active.</pre></td><td>No API request made because a previous test encountered a provider quota or availability error.</td></tr><tr><td>AGENT-08</td><td>Search result incorporation</td><td class='blocked'>BLOCKED</td><td>web_search</td><td></td><td><pre>Skipped because the Gemini provider circuit breaker is active.</pre></td><td>No API request made because a previous test encountered a provider quota or availability error.</td></tr><tr><td>AGENT-09</td><td>Final response quality</td><td class='blocked'>BLOCKED</td><td>calculator</td><td></td><td><pre>Skipped because the Gemini provider circuit breaker is active.</pre></td><td>No API request made because a previous test encountered a provider quota or availability error.</td></tr><tr><td>AGENT-10</td><td>Provider error handling</td><td class='pass'>PASS</td><td></td><td></td><td><pre>AgentX Error (SERVICE_UNAVAILABLE): The Gemini service is temporarily unavailable. Please try again later.</pre></td><td>Simulated provider error classification.</td></tr>
+    </tbody>
+    </table>
+    </body>
+    </html>
+    

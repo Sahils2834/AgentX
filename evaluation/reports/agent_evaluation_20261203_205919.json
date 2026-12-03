@@ -1,0 +1,137 @@
+{
+    "project": "AgentX",
+    "evaluation_type": "Autonomous agent evaluation",
+    "generated_at": "2026-12-03T15:29:19.596200+00:00",
+    "summary": {
+        "total": 10,
+        "passed": 1,
+        "failed": 0,
+        "blocked": 9,
+        "executed": 1,
+        "pass_rate": 100.0
+    },
+    "provider_circuit_breaker_triggered": true,
+    "results": [
+        {
+            "test_id": "AGENT-01",
+            "description": "Basic calculator tool selection",
+            "status": "BLOCKED",
+            "response": "AgentX Error (QUOTA_EXCEEDED): The Gemini API quota has been exhausted. Please check your API quota or try again later.",
+            "expected_answer": "540",
+            "required_tools": [
+                "calculator"
+            ],
+            "actual_tools": [],
+            "reason": "Gemini provider quota or availability error. Further live tests have been stopped."
+        },
+        {
+            "test_id": "AGENT-02",
+            "description": "Web search tool selection",
+            "status": "BLOCKED",
+            "response": "Skipped because the Gemini provider circuit breaker is active.",
+            "expected_answer": "Python",
+            "required_tools": [
+                "web_search"
+            ],
+            "actual_tools": [],
+            "reason": "No API request made because a previous test encountered a provider quota or availability error."
+        },
+        {
+            "test_id": "AGENT-03",
+            "description": "Python executor selection",
+            "status": "BLOCKED",
+            "response": "Skipped because the Gemini provider circuit breaker is active.",
+            "expected_answer": "55",
+            "required_tools": [
+                "code_executor"
+            ],
+            "actual_tools": [],
+            "reason": "No API request made because a previous test encountered a provider quota or availability error."
+        },
+        {
+            "test_id": "AGENT-04",
+            "description": "Sequential multi-tool execution",
+            "status": "BLOCKED",
+            "response": "Skipped because the Gemini provider circuit breaker is active.",
+            "expected_answer": "1000000",
+            "required_tools": [
+                "calculator",
+                "code_executor"
+            ],
+            "actual_tools": [],
+            "reason": "No API request made because a previous test encountered a provider quota or availability error."
+        },
+        {
+            "test_id": "AGENT-05",
+            "description": "Multi-step calculation and explanation",
+            "status": "BLOCKED",
+            "response": "Skipped because the Gemini provider circuit breaker is active.",
+            "expected_answer": "200",
+            "required_tools": [
+                "calculator",
+                "code_executor"
+            ],
+            "actual_tools": [],
+            "reason": "No API request made because a previous test encountered a provider quota or availability error."
+        },
+        {
+            "test_id": "AGENT-06",
+            "description": "Intermediate result dependency",
+            "status": "BLOCKED",
+            "response": "Skipped because the Gemini provider circuit breaker is active.",
+            "expected_answer": "300",
+            "required_tools": [
+                "calculator",
+                "code_executor"
+            ],
+            "actual_tools": [],
+            "reason": "No API request made because a previous test encountered a provider quota or availability error."
+        },
+        {
+            "test_id": "AGENT-07",
+            "description": "Numerical answer accuracy",
+            "status": "BLOCKED",
+            "response": "Skipped because the Gemini provider circuit breaker is active.",
+            "expected_answer": "140",
+            "required_tools": [
+                "calculator"
+            ],
+            "actual_tools": [],
+            "reason": "No API request made because a previous test encountered a provider quota or availability error."
+        },
+        {
+            "test_id": "AGENT-08",
+            "description": "Search result incorporation",
+            "status": "BLOCKED",
+            "response": "Skipped because the Gemini provider circuit breaker is active.",
+            "expected_answer": "python.org",
+            "required_tools": [
+                "web_search"
+            ],
+            "actual_tools": [],
+            "reason": "No API request made because a previous test encountered a provider quota or availability error."
+        },
+        {
+            "test_id": "AGENT-09",
+            "description": "Final response quality",
+            "status": "BLOCKED",
+            "response": "Skipped because the Gemini provider circuit breaker is active.",
+            "expected_answer": "12",
+            "required_tools": [
+                "calculator"
+            ],
+            "actual_tools": [],
+            "reason": "No API request made because a previous test encountered a provider quota or availability error."
+        },
+        {
+            "test_id": "AGENT-10",
+            "description": "Provider error handling",
+            "status": "PASS",
+            "response": "AgentX Error (SERVICE_UNAVAILABLE): The Gemini service is temporarily unavailable. Please try again later.",
+            "expected_answer": "SERVICE_UNAVAILABLE",
+            "required_tools": [],
+            "actual_tools": [],
+            "reason": "Simulated provider error classification."
+        }
+    ]
+}

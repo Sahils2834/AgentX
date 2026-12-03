@@ -1,18 +1,21 @@
-
 # Environment secrets
 .env
 .env.*
+!.env.example
 
 # Python
 __pycache__/
 *.py[cod]
 *.pyo
 .pytest_cache/
-.venv/
 venv/
+.venv/
 
-# Logs
-logs/*.log
+# Runtime logs and traces
+logs/
+backend/logs/
+*.log
+*.jsonl
 
 # IDE
 .vscode/
@@ -21,3 +24,4 @@ logs/*.log
 # OS
 .DS_Store
 Thumbs.db
+desktop.ini

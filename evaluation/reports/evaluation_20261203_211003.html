@@ -1,0 +1,165 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <title>AgentX Evaluation Report</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 35px;
+                color: #222;
+            }
+            h1 { margin-bottom: 5px; }
+            .summary {
+                display: flex;
+                gap: 25px;
+                margin: 25px 0;
+                flex-wrap: wrap;
+            }
+            .metric {
+                border: 1px solid #ddd;
+                padding: 16px;
+                border-radius: 8px;
+                min-width: 120px;
+            }
+            .metric strong {
+                display: block;
+                font-size: 25px;
+                margin-top: 8px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+            th, td {
+                border: 1px solid #ddd;
+                padding: 10px;
+                text-align: left;
+                vertical-align: top;
+            }
+            th { background: #f2f2f2; }
+            .pass { color: #16803c; font-weight: bold; }
+            .fail { color: #c62828; font-weight: bold; }
+            .blocked { color: #a66b00; font-weight: bold; }
+            pre {
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>AgentX Evaluation Report</h1>
+        <p>Generated: 2026-12-03T15:40:03.856995+00:00</p>
+
+        <div class="summary">
+            <div class="metric">Total tests
+                <strong>11</strong>
+            </div>
+            <div class="metric">Passed
+                <strong>11</strong>
+            </div>
+            <div class="metric">Failed
+                <strong>0</strong>
+            </div>
+            <div class="metric">Blocked
+                <strong>0</strong>
+            </div>
+            <div class="metric">Pass rate
+                <strong>100.0%</strong>
+            </div>
+        </div>
+
+        <p>
+            Pass rate = passed tests / executed tests.
+            Blocked tests are excluded from the denominator.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Actual result</th>
+                    <th>Expected result</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>CALC-01</td><td>calculator</td><td>Basic multiplication</td><td class='pass'>PASS</td><td><pre>1000</pre></td><td>1000</td></tr>
+<tr><td>CALC-02</td><td>calculator</td><td>Operator precedence</td><td class='pass'>PASS</td><td><pre>20</pre></td><td>20</td></tr>
+<tr><td>CALC-03</td><td>calculator</td><td>Parentheses</td><td class='pass'>PASS</td><td><pre>30</pre></td><td>30</td></tr>
+<tr><td>CALC-04</td><td>calculator</td><td>Division by zero handling</td><td class='pass'>PASS</td><td><pre>ValueError: Cannot divide by zero.</pre></td><td>ValueError</td></tr>
+<tr><td>CODE-01</td><td>code_executor</td><td>Execute a square calculation</td><td class='pass'>PASS</td><td><pre>Execution successful.
+1000000
+</pre></td><td>1000000</td></tr>
+<tr><td>CODE-02</td><td>code_executor</td><td>Execute a list sum</td><td class='pass'>PASS</td><td><pre>Execution successful.
+60
+</pre></td><td>60</td></tr>
+<tr><td>CODE-03</td><td>code_executor</td><td>Execute a variable calculation</td><td class='pass'>PASS</td><td><pre>Execution successful.
+40
+</pre></td><td>40</td></tr>
+<tr><td>WEB-01</td><td>web_search</td><td>Search for Python documentation</td><td class='pass'>PASS</td><td><pre>
+Result 1
+Title: Our Documentation | Python.org
+URL: https://www.python.org/doc/
+Description: Browse the docs online or download a copy of your own. Python&#x27;s documentation, tutorials, and guides are constantly evolving. Get started here, or scroll down for documentation broken out by type and subject. See also Documentation Releases by Version.
+
+
+Result 2
+Title: Python 3.15.2 documentation
+URL: https://docs.python.org/
+Description: 1 day ago · This is the official documentation for Python 3.15.2. What&#x27;s new in Python 3.15? Frequently asked questions (with answers!) © Copyright 2001 Python Software Foundation. This page is licensed under the Python Software Foundation License Version 2.
+
+
+Result 3
+Title: The Python Tutorial — Python 3.15.2 documentation
+URL: https://docs.python.org/3/tutorial/index.html
+Description: 15 hours ago · Python is an easy to learn, powerful programming language. It has efficient high-level data structures and a simple but effective approach to object-oriented programming.
+
+
+Result 4
+Title: Python documentation by version | Python.org
+URL: https://www.python.org/doc/versions/
+Description: Mar 14, 2010 · Use the list below to select a version to view. For unreleased (in development) documentation, see In development versions. The latest, and unreleased, documentation for versions of Python still under development:
+
+
+Result 5
+Title: Documentation - Python Developer&#x27;s Guide
+URL: https://devguide.python.org/documentation/
+Description: Jun 15, 2025 · Getti</pre></td><td>Python</td></tr>
+<tr><td>WEB-02</td><td>web_search</td><td>Search for artificial intelligence</td><td class='pass'>PASS</td><td><pre>
+Result 1
+Title: Artificial intelligence - Wikipedia
+URL: https://en.wikipedia.org/wiki/Artificial_intelligence
+Description: Artificial intelligence (AI) is the capability of computational systems to perform tasks typically associated with human intelligence, such as learning, reasoning, problem-solving, perception, and decision-making.
+
+
+Result 2
+Title: Artificial Intelligence Marketing and Predicting Consumer Choice: An Overview of Tools and Techniques (book)
+URL: https://grokipedia.com/page/artificial_intelligence_marketing_and_predicting_consumer_choice_an_overview_of_tools_and_tec_(book)
+Description: Artificial Intelligence Marketing and Predicting Consumer Choice: An Overview of Tools and Techniques is a 2017 book by Dr. Steven Struhl that examines predictive analytic techniques in the context of artificial intelligence applied to marketing, wi…
+
+
+Result 3
+Title: Artificial Intelligence - Overview - Online Tutorials Library
+URL: https://www.tutorialspoint.com/artificial_intelligence/artificial_intelligence_overview.htm
+Description: AI is a field that combines various scientific and technological disciplines, which include Computer Science, Biology, Psychology, Linguistics, Mathematics, and Engineering. The main objective of AI is to develop computer programs that can perform tasks with reasoning, learning, and solving problems similar to human intelligence.
+
+
+Result 4
+Title: What is artificial intelligence (AI)? - IBM
+URL: https://www.ibm.com/think/topics/artificial-int</pre></td><td>Artificial</td></tr>
+<tr><td>FLOW-01</td><td>multi_tool_workflow</td><td>Use calculator followed by Python executor</td><td class='pass'>PASS</td><td><pre>Calculator result: 1000
+Python execution result:
+Execution successful.
+1000000
+</pre></td><td>1000000</td></tr>
+<tr><td>TRACE-01</td><td>tracing</td><td>Record an evaluation event in the trace log</td><td class='pass'>PASS</td><td><pre>Trace event recorded: True</pre></td><td>evaluation_test</td></tr>
+            </tbody>
+        </table>
+    </body>
+    </html>
+    
